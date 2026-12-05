@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html><body>
+<h2>تجربة</h2>
+<input id="p" placeholder="اكتب وصف الصورة">
+<button onclick="go()">توليد</button>
+<p id="msg"></p>
+<img id="img" style="width:100%">
+<script>
+async function go(){
+document.getElementById("msg").innerText="جاري التوليد...";
+let prompt=document.getElementById("p").value;
+let r=await fetch("/api/generate-image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+let d=await r.json();
+document.getElementById("msg").innerText=JSON.stringify(d).slice(0,200);
+if(d.imageUrl) document.getElementById("img").src=d.imageUrl;
+}
+</script>
+</body></html>
