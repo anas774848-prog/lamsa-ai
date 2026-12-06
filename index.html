@@ -24,6 +24,44 @@
 <section class="page" id="toolPage"><button class="back" onclick="closeTool()">→ العودة إلى الرئيسية</button><div class="pagehead"><span class="ico" id="pageIcon">🎨</span><div><h1 id="pageTitle">تصميم الصور</h1><p id="pageDesc">أنشئ تصميماً من وصفك</p></div></div><div class="workspace"><div class="panel"><h3>تفاصيل طلبك</h3><div id="fields"></div><button class="create" onclick="generateRequest()">✦ ابدأ الإنشاء</button><div class="note" id="note">واجهة الطلب جاهزة. يلزم ربط خدمة ذكاء اصطناعي لإنشاء النتائج الفعلية.</div></div><div class="panel"><h3>معاينة التصميم</h3><div class="preview" id="preview">ستظهر النتيجة هنا بعد ربط محرك التوليد</div></div></div></section>
 <div class="premium-modal" id="premiumModal" onclick="if(event.target===this)hidePremium()"><div class="premium-box"><div class="crown">♛</div><h2>أداة الفيديوهات الاحترافية</h2><p>هذه ميزة مدفوعة في لمسة. تواصل معنا لمعرفة الباقات وطريقة الاشتراك، وسيتم تفعيل الأداة بعد تأكيد الاشتراك.</p><div class="premium-actions"><a href="https://wa.me/967785637913?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D9%81%D9%8A%20%D9%84%D9%85%D8%B3%D8%A9" target="_blank" rel="noopener">تواصل للاشتراك عبر واتساب</a><button onclick="hidePremium()">إغلاق</button></div></div></div>
 <script>
-function showPremium(){document.getElementById("premiumModal").classList.add("show")}function hidePremium(){document.getElementById("premiumModal").classList.remove("show")}
-const defs={'تصميم الصور':['🎨','أنشئ صوراً إبداعية من وصفك النصي.',`<label>صف الصورة التي تريدها</label><textarea id="desc" placeholder="مثال: إعلان احترافي لمقهى... "></textarea><label>المقاس</label><select id="size"><option>9:16 عمودي</option><option>1:1 مربع</option><option>16:9 أفقي</option></select><label>الأسلوب</label><select id="style"><option>واقعي</option><option>3D</option><option>فاخر</option><option>سينمائي</option></select>`],'إنشاء فيديو':['▶️','حوّل وصفك إلى فكرة فيديو.',`<label>وصف الفيديو</label><textarea id="desc" placeholder="اكتب المشهد والحركة المطلوبة..."></textarea><label>المدة</label><select id="duration"><option>5 ثوانٍ</option><option>10 ثوانٍ</option><option>15 ثانية</option></select><label>المقاس</label><select id="size"><option>9:16 عمودي</option><option>16:9 أفقي</option></select>`],'كتابة المحتوى':['✍️','أنشئ نصوصاً إعلانية وتسويقية.',`<label>موضوع المحتوى</label><textarea id="desc" placeholder="اكتب معلومات المنتج أو الخدمة..."></textarea><label>نوع النص</label><select id="style"><option>إعلان تسويقي</option><option>منشور اجتماعي</option><option>وصف منتج</option></select>`],'تحرير الصور':['🖼️','ارفع صورة وحدد التعديل المطلوب.',`<label>الصورة</label><input type="file" id="upload" accept="image/*"><label>التعديل المطلوب</label><textarea id="desc" placeholder="صف التعديل..."></textarea>`],'تصميم الشعارات':['✒️','صمم شعاراً وهوية بصرية.',`<label>اسم المشروع</label><input id="brand" placeholder="اسم العلامة"><label>وصف النشاط وفكرة الشعار</label><textarea id="desc" placeholder="اشرح نشاطك..."></textarea><label>الألوان</label><input id="colors" placeholder="أزرق وبرتقالي مثلاً">`],'إزالة الخلفية':['▧','جهّز الصورة بخلفية شفافة.',`<label>ارفع الصورة</label><input type="file" id="upload" accept="image/*"><label>الخلفية البديلة</label><select id="bg"><option>شفافة</option><option>بيضاء</option></select>`]};let active='';function openTool(n){active=n;let d=defs[n];document.getElementById('homeContent').style.display='none';document.querySelector('.hero').style.display='none';document.getElementById('toolPage').style.display='block';document.getElementById('pageIcon').textContent=d[0];document.getElementById('pageTitle').textContent=n;document.getElementById('pageDesc').textContent=d[1];document.getElementById('fields').innerHTML=d[2];document.getElementById('note').textContent='واجهة الطلب جاهزة. يلزم ربط خدمة ذكاء اصطناعي لإنشاء النتائج الفعلية.';window.scrollTo(0,0)}function closeTool(){document.getElementById('toolPage').style.display='none';document.getElementById('homeContent').style.display='block';document.querySelector('.hero').style.display='block';window.scrollTo(0,0)}function startFromPrompt(){let v=document.getElementById('mainPrompt').value.trim();openTool('تصميم الصور');if(v)document.getElementById('desc').value=v}function generateRequest(){let d=document.getElementById('desc'),u=document.getElementById('upload');if(d&&!d.value.trim()){document.getElementById('note').textContent='اكتب وصف طلبك أولاً.';d.focus();return}if(u&&!u.files.length){document.getElementById('note').textContent='اختر صورة أولاً.';return}document.getElementById('note').textContent='تم تجهيز الطلب. لتوليد الصورة أو الفيديو فعلياً يجب ربط API آمن على الخادم؛ لم يتم إنشاء نتيجة بعد.'}
-</script></body></html>
+ async function generateRequest(){
+  let d = document.getElementById(`desc`);
+  let u = document.getElementById(`upload`);
+  let n = document.getElementById(`note`);
+  if(d && !d.value.trim()){ n.textContent = `اكتب وصف طلبك أولا.`; d.focus(); return; }
+  if(u && !u.files.length && (active === `تحرير الصور` || active === `إزالة الخلفية`)){ n.textContent = `اختر صورة أولا.`; return; }
+  let size = document.getElementById(`size`)?.value || `1:1 مربع`;
+  let style = document.getElementById(`style`)?.value || ``;
+  let brand = document.getElementById(`brand`)?.value || ``;
+  let colors = document.getElementById(`colors`)?.value || ``;
+  let desc = d ? d.value : ``;
+  let prompt = desc;
+  if(brand) prompt = `شعار للعلامة ` + brand + ` : ` + prompt;
+  if(colors) prompt += ` الألوان: ` + colors;
+  if(style) prompt += ` الأسلوب: ` + style;
+  if(size) prompt += ` المقاس: ` + size;
+  n.textContent = `جاري التوليد بـ Gemini، انتظر ثواني...`;
+  try{
+    let res, data;
+    if(u && u.files.length){
+      let file = u.files[0];
+      let base64 = await new Promise(r => { let fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
+      res = await fetch(`/api/edit-image`, { method: `POST`, headers: { [`Content-Type`]: `application/json` }, body: JSON.stringify({ image: base64, prompt: prompt }) });
+    } else {
+      res = await fetch(`/api/generate-image`, { method: `POST`, headers: { [`Content-Type`]: `application/json` }, body: JSON.stringify({ prompt: prompt, size: size }) });
+    }
+    data = await res.json();
+    if(!res.ok) throw new Error(data.error || `خطأ`);
+    if(data.imageUrl){
+      n.innerHTML = `تم!`;
+      let img = document.createElement(`img`);
+      img.src = data.imageUrl;
+      img.style.width = `100%`;
+      n.appendChild(img);
+    } else {
+      n.textContent = `تم لكن بدون صورة: ` + JSON.stringify(data);
+    }
+  }catch(e){
+    n.textContent = `خطأ: ` + e.message;
+  }
+}</script></body></html>
